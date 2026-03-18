@@ -12,9 +12,18 @@ export default function Calculadora() {
 
   useEffect(() => {
     if (user?.tabela) {
-      // Busca a tabela pelo nome usando o novo endpoint da API
-      axios.get(`/api/tabelas/${user.tabela}`)
-        .then(res => setTabela(res.data.data)) // res.data.data contém o JSON da tabela
+      // API retorna TaxTable: visa_master/elo ficam em res.data.data
+      axios
+        .get(`/api/tabelas/${encodeURIComponent(user.tabela)}`)
+        .then((res) => {
+          const dados = res.data?.data;
+          if (dados && typeof dados === "object") {
+            setTabela(dados);
+          } else {
+            console.error("Resposta sem campo data:", res.data);
+            alert("Formato de tabela inválido.");
+          }
+        })
         .catch(() => {
           console.error("Erro ao carregar a tabela:", user.tabela);
           alert("Erro ao carregar a tabela");
@@ -62,7 +71,15 @@ export default function Calculadora() {
   };
 
   const calcular = () => {
-    if (!tabela || !valor) return;
+    if (!tabela) {
+      alert("Tabela de taxas ainda não carregou. Tente novamente em alguns segundos.");
+      return;
+    }
+
+    if (!valor) {
+      alert("Digite um valor antes de calcular.");
+      return;
+    }
 
     const entrada = parseFloat(valor);  // Valor base
     const tipo = tabela[selectedTipo];
