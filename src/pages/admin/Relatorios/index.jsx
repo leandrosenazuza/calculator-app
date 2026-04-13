@@ -76,11 +76,11 @@ export default function Relatorios() {
       display: "flex",
       minHeight: "100vh",
       fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif",
-      background: "#f5f7fa"
+      background: "linear-gradient(135deg, #1E88E5 0%, #64B5F6 100%)"
     }}>
       <Sidebar />
 
-      <div style={{ flex: 1, padding: "40px", overflowY: "auto", marginLeft: "280px" }}>
+      <div style={{ flex: 1, padding: "40px", overflowY: "auto", marginLeft: "280px", background: "#fff", boxShadow: "-6px 0 0 #fff" }}>
         <div style={{ marginBottom: 32 }}>
           <h1 style={{
             fontSize: "32px",

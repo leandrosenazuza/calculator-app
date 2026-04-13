@@ -20,7 +20,7 @@ function App() {
   }, []);
 
   return (
-    <div style={{ width: "100%", height: "100vh", overflow: "hidden" }}>
+    <div style={{ width: "100%", minHeight: "100vh" }}>
       <Router>
         <Routes>
         <Route path="/" element={<Navigate to="/login" />} />

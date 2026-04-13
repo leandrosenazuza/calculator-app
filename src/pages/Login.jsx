@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import loginHeader from "../assets/login-header.png";
 
 export default function Login({ setUser }) {
   const [username, setUsername] = useState("");
@@ -36,38 +37,37 @@ export default function Login({ setUser }) {
   };
 
   return (
-    <div style={{
-      height: "100vh",
-      background: "linear-gradient(to bottom, #1e3c72, #2a5298)",
-      display: "flex", justifyContent: "center", alignItems: "center"
-    }}>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          handleLogin();
-        }}
-        style={{ background: "#ffffff22", padding: 40, borderRadius: 12, textAlign: "center" }}
-      >
-        <h1 style={{ color: "#fff", marginBottom: 20 }}>Login</h1>
-        <input
-          type="text"
-          placeholder="Usuário"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          style={{ padding: 10, borderRadius: 8, border: "none", marginBottom: 10, width: 200 }}
-        /><br />
-        <input
-          type="password"
-          placeholder="Senha"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          style={{ padding: 10, borderRadius: 8, border: "none", marginBottom: 10, width: 200 }}
-        /><br />
-        <button type="submit" style={{ padding: "10px 20px", borderRadius: 8, background: "#007bff", color: "#fff", border: "none" }}>
-          Entrar
-        </button>
-        {error && <p style={{ color: "yellow", marginTop: 10 }}>{error}</p>}
-      </form>
+    <div className="login-page app-background">
+      <div className="login-shell">
+        <img src={loginHeader} alt="Real na Mão" className="login-logo" />
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleLogin();
+          }}
+          className="login-card"
+        >
+          <h1 className="login-title">Login</h1>
+          <input
+            type="text"
+            placeholder="Usuário"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            className="login-field"
+          />
+          <input
+            type="password"
+            placeholder="Senha"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="login-field"
+          />
+          <button type="submit" className="login-submit">
+            Entrar
+          </button>
+          {error && <p className="login-error">{error}</p>}
+        </form>
+      </div>
     </div>
   );
 }
